@@ -60,7 +60,10 @@ def load_understat() -> pd.DataFrame:
     for c in ["id", "minute", "xG", "match_id", "home_goals", "away_goals", "season"]:
         s[c] = pd.to_numeric(s[c])
     s["date"] = pd.to_datetime(s["date"]).dt.normalize()
-    s["is_home"] = s["h_a"].astype(str).eq("h")
+    # 2014-2021 files store the side in `h_a`; 2022+ files leave it empty and use `home_away`
+    side = s["h_a"].astype(object).where(s["h_a"].notna(), s.get("home_away"))
+    s["is_home"] = side.astype(str).eq("h")
+    assert s.groupby("season").is_home.mean().between(0.45, 0.6).all(), "home/away flag looks broken"
     s["is_goal"] = s["result"].isin(["Goal", "OwnGoal"])
     s["is_pen"] = s["situation"].eq("Penalty")
     return s.sort_values(["match_id", "id"]).reset_index(drop=True)

@@ -46,7 +46,7 @@ def fig1() -> None:
     ax.set_xlim(-0.35, 0.6)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("Correlation of a manager's 2nd-half effect at club A with club B (90% CI)")
-    ax.set_title("Half-time 'skill' does not fully travel with the manager", loc="left", color=INK, fontsize=12)
+    ax.set_title("What little half-time 'skill' exists travels with the manager", loc="left", color=INK, fontsize=12)
     fig.savefig(OUT / "fig1_portability.png")
 
 
@@ -91,7 +91,7 @@ def fig3() -> None:
         ax.set_title(f"{title}\nr = {r:+.2f}", loc="left", color=INK, fontsize=10)
         ax.set_xlabel("Average 1st-half net xG of manager's teams")
     axes[0].set_ylabel("Manager's 2nd-half effect\n(net xG per half, raw mean)")
-    fig.suptitle("Naive half-time rankings reward managing dominant teams", x=0.01, y=1.08, ha="left", color=INK, fontsize=12)
+    fig.suptitle("Comparing teams with their own level removes a dominance bias", x=0.01, y=1.08, ha="left", color=INK, fontsize=12)
     fig.savefig(OUT / "fig3_own_mean.png")
 
 

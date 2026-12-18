@@ -12,11 +12,12 @@ depending on the score, is that a stable trait, and does it pay off in points?
 - **No detectable stable style** with xG/points outcomes. Estimated manager variance is ≈ 0 in every
   half-time state and component, and split-half reliabilities are ≈ 0 or negative.
 - **This is not evidence that style doesn't exist.** The negative reliabilities exposed *odds leakage*:
-  odds learn from a manager's other results, which biases these tests downward (`leakage_check.md`).
-  Cross-club tests avoid that, but have only 6–37 movers per state.
-- **Arteta, leading at HT (raw, not shrunk):** attacks 0.14 xG less than expected (±0.05), concedes
-  0.13 more (±0.07), and his points are exactly as expected (0.00 ± 0.08). This fits a "sit back" style
-  that doesn't cost points, but with ~100 managers tested, one value this size is roughly what chance produces.
+  odds learn from a manager's other results, which biases these tests downward. Within manager-seasons, the
+  consistency of 2nd-half net xG is 0.28 with a previous-season control but 0.02 with own-match odds
+  (`leakage_check.md`). Cross-club tests avoid that, but have only 6–37 movers per state.
+- *Corrected Dec 2026:* an earlier version highlighted Arteta as a "sit back when leading" outlier. That
+  profile came from the home/away data bug (2022-23 to 2024-25). On corrected data his leading-state
+  numbers are unremarkable (attack −0.03 ± 0.07, defence +0.02 ± 0.05).
 
 ## What it needs to work
 1. **Behavioural, not outcome, measures of style:** possession share, field tilt, defensive line height,

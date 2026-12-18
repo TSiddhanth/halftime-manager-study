@@ -8,20 +8,28 @@ with them?** A reproducible study of 19,818 matches from Europe's top five leagu
 ![Portability of the half-time effect](figures/fig1_portability.png)
 
 ## Findings
-- **The effect is small.** One standard deviation of true manager effect ≈ 0.07 xG per second half
-  (~2.5 xG per season). A reliable estimate needs ~300 matches.
-- **It only partly travels.** Roughly 20–40% of it follows a manager to a new club. Full portability is
-  rejected in every specification (p = 0.004–0.026).
-- **Naive rankings mislead.** Half the apparent "half-time skill" is regression to the mean that flatters
-  managers of dominant teams.
-- **Odds leak.** Betting-odds strength controls absorb luck from the results being evaluated, biasing
-  manager reliability downward. The study brackets it with a leakage-free control.
+- **The effect is small at best.** One standard deviation of true manager effect is 0.02–0.06 xG per
+  second half (≤ ~2.3 xG per season), depending on how team strength is controlled. A reliable estimate for
+  one manager needs at least ~370 matches.
+- **What little exists follows the manager, not the club.** Same manager at different clubs: r = 0.20–0.27.
+  Same club under different managers: r = −0.13 to 0.07. Full portability is not rejected in any
+  specification.
+- **Odds leak.** Betting-odds strength controls absorb luck from the results being evaluated. Within a
+  manager's season, they cut the consistency of second-half performance from 0.28 (previous-season
+  control) to 0.02. The study brackets the truth between the two controls.
+- **No usable leaderboard.** Under the main spec no manager's 90% interval excludes zero.
+
+> **Correction (Dec 2026).** Versions before this one had a data bug: for 2022-23 to 2024-25, Understat
+> stores home/away in a different column, and the loader credited every shot to the away team. That
+> affected 27% of matches. Fixing it reversed the earlier headline ("only 20–40% portable; as much club as
+> manager"). See [WRITEUP.md](WRITEUP.md).
 
 ## What this project demonstrates
 | Skill | Where |
 |---|---|
 | Building a pipeline from three sources with no shared IDs (fuzzy linking, 99.97% match) | [shared/02_build_matches.py](shared/02_build_matches.py) |
 | Fixing a measurement error in source data (Understat stoppage-time coding: 5.4% → 0% goal misassignment) | same |
+| Catching a silent schema change in source data (home/away column renamed from 2022) and rerunning everything | same |
 | Counterfactual modelling, regression to the mean, score effects | [halftime_skill/pipeline/03_model.py](halftime_skill/pipeline/03_model.py) |
 | Reliability analysis, variance decomposition, empirical-Bayes shrinkage, simulation power check | [halftime_skill/pipeline/04_reliability.py](halftime_skill/pipeline/04_reliability.py) |
 | Diagnosing a subtle bias (odds leakage) with a designed test | [game_management/pipeline/02_leakage_check.py](game_management/pipeline/02_leakage_check.py) |
